@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Stagebrook is an Android player for your own Jellyfin media server. Stream, download, and play on TV. No ads, no tracking.">
+  <meta name="theme-color" content="#111111">
+  <title>Stagebrook — Your Jellyfin library on Android</title>
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Stagebrook">
+  <meta property="og:description" content="Your Jellyfin library on Android: stream, download and play on TV.">
+  <meta property="og:image" content="https://devildog-8466.github.io/stagebrook/assets/feature-graphic-1024x500.png">
+  <meta property="og:url" content="https://devildog-8466.github.io/stagebrook/">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #111111;
+      --fg: #f3fbf9;
+      --muted: #c9b68a;
+      --accent: #d9a441;
+      --card: #1a1a1a;
+      --line: #2a2a2a;
+      --hero-glow: rgba(217, 164, 65, 0.16);
+      --teal-glow: rgba(20, 92, 102, 0.28);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --nav: rgba(17, 17, 17, 0.86);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f7f5;
+        --fg: #1b1b1b;
+        --muted: #5f5436;
+        --accent: #9a6f1c;
+        --card: #ffffff;
+        --line: #e2e2de;
+        --hero-glow: rgba(154, 111, 28, 0.12);
+        --teal-glow: rgba(20, 92, 102, 0.12);
+        --shadow: 0 18px 40px rgba(40, 32, 16, 0.12);
+        --nav: rgba(247, 247, 245, 0.9);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 480px at 12% -10%, var(--teal-glow), transparent 60%),
+        radial-gradient(900px 420px at 92% 8%, var(--hero-glow), transparent 55%),
+        var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: .95em; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: var(--accent);
+      color: #111;
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: var(--nav);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    nav.links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav.links a:hover, nav.links a:focus-visible { color: var(--accent); }
+    .hero { padding: 56px 0 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .tagline {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 36ch;
+    }
+    .badges, .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge, .pill, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--line);
+    }
+    .badge { background: var(--card); color: var(--fg); }
+    .cta { margin-top: 22px; }
+    .btn {
+      background: var(--accent);
+      color: #16120a;
+      border-color: transparent;
+      font-weight: 700;
+      padding: 11px 18px;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--line);
+      font-weight: 600;
+    }
+    .pill {
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-art {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-art img { width: 100%; }
+    section { padding: 28px 0 12px; }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .section-lead { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .shot.wide { grid-column: 1 / -1; }
+    .frame {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #070707;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: zoom-in;
+      border: 1px solid #2a2a2a;
+    }
+    .frame img { width: 100%; }
+    .shot figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .shot figcaption strong { display: block; color: var(--fg); font-size: 1rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+    }
+    .card h3 { margin: 10px 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 164, 65, 0.12);
+      color: var(--accent);
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .notes {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+    .notes ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+    .notes li + li { margin-top: 8px; }
+    footer.site {
+      margin-top: 36px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot a { color: var(--muted); }
+    .foot a:hover { color: var(--accent); }
+    .lightbox {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: min(96vw, 1100px);
+      width: 100%;
+    }
+    .lightbox::backdrop { background: rgba(0, 0, 0, 0.82); }
+    .lightbox-inner {
+      background: #111;
+      color: #f3fbf9;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .lightbox img { width: 100%; max-height: 78vh; object-fit: contain; background: #000; }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+    .lightbox-bar p { margin: 0; color: #c9b68a; }
+    .lightbox-bar button {
+      background: #1a1a1a;
+      color: #f3fbf9;
+      border: 1px solid #2a2a2a;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .lightbox-nav { display: flex; gap: 8px; }
+    @media (max-width: 900px) {
+      .hero-grid, .notes, .features { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .hero { padding-top: 36px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(1120px, calc(100% - 28px)); }
+      .gallery { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+      .hero-art { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="assets/play-store-icon-512x512.webp" alt="" width="36" height="36">
+        Stagebrook
+      </a>
+      <nav class="links" aria-label="Page">
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="https://github.com/devildog-8466/stagebrook">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Android Jellyfin client</p>
+          <h1>Stagebrook</h1>
+          <p class="tagline">Your Jellyfin library on Android: stream, download and play on TV.</p>
+          <div class="badges" aria-label="Highlights">
+            <span class="badge">Android 8.0+</span>
+            <span class="badge">No Ads · No Tracking</span>
+            <span class="badge">Self-Hosted Jellyfin</span>
+          </div>
+          <div class="cta">
+            <span class="pill">Google Play · Coming soon</span>
+            <a class="btn" href="https://github.com/devildog-8466/stagebrook">View on GitHub</a>
+            <a class="btn secondary" href="privacy-policy.html">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <picture>
+            <source srcset="assets/feature-graphic-1024x500.webp" type="image/webp">
+            <img src="assets/feature-graphic-1024x500.png" width="1024" height="500" alt="Stagebrook feature graphic: a coral sail in a teal spotlight, with the tagline Your Jellyfin library, on Android.">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="screenshots">
+      <h2>See it on a phone</h2>
+      <p class="section-lead">Library, title pages, settings, and the player. Screenshots use Creative Commons Blender Open Movies: Charge, Sintel, and Tears of Steel. Tap a shot to zoom.</p>
+      <div class="gallery">
+        <figure class="shot">
+          <button class="frame" type="button" data-index="0" aria-label="Zoom library screenshot">
+            <picture>
+              <source srcset="assets/01-library-web.webp" type="image/webp">
+              <img src="assets/01-library.png" width="720" height="1440" alt="Stagebrook library screen showing Demo Movies with Play all, Shuffle, and posters for Charge, Sintel, and Tears of Steel.">
+            </picture>
+          </button>
+          <figcaption><strong>Library</strong>Browse, filter, sort, Play all, and Shuffle.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="1" aria-label="Zoom movie detail screenshot">
+            <picture>
+              <source srcset="assets/02-movie-detail-web.webp" type="image/webp">
+              <img src="assets/02-movie-detail.png" width="720" height="1440" alt="Sintel movie page with Play, Play on TV, Trailer, favorites, and Download.">
+            </picture>
+          </button>
+          <figcaption><strong>Movie details</strong>Play, cast a title to the TV, trailer, favorites, and download.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="2" aria-label="Zoom settings screenshot">
+            <picture>
+              <source srcset="assets/03-settings-web.webp" type="image/webp">
+              <img src="assets/03-settings.png" width="720" height="1440" alt="Settings screen with autoplay, skip intros, skip credits, audio, captions, and mobile data controls.">
+            </picture>
+          </button>
+          <figcaption><strong>Settings</strong>Playback, skip, captions, and mobile data controls.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <button class="frame" type="button" data-index="3" aria-label="Zoom player screenshot">
+            <picture>
+              <source srcset="assets/04-player-web.webp" type="image/webp">
+              <img src="assets/04-player.png" width="1400" height="700" alt="Landscape player showing Sintel with skip back, pause, skip ahead, seek bar, and captions.">
+            </picture>
+          </button>
+          <figcaption><strong>Player</strong>Gesture seeking, skip intro and credits, fill screen, and track selection.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2>What Stagebrook does</h2>
+      <p class="section-lead">A focused client for the Jellyfin server you already run. Sign in, browse your library, and watch on the phone or the TV.</p>
+      <div class="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          </div>
+          <h3>Sign in &amp; Quick Connect</h3>
+          <p>Enter a server address or tap Find on your network. Sign in with a password, or use a 6-digit Quick Connect code. Keep several users signed in and switch from the menu.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="14" y="4" width="7" height="10" rx="1.5"/><path d="M3 18h18"/></svg>
+          </div>
+          <h3>Library browsing &amp; trickplay</h3>
+          <p>Home shows Continue Watching, Next Up, and latest additions. Filter, sort, search, and open movie or episode pages. Drag the seek bar to preview trickplay pictures from your server.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l5-2.5-5-2.5z"/></svg>
+          </div>
+          <h3>Gesture &amp; segment-skip player</h3>
+          <p>Pinch to fill or fit, double-tap to skip, and swipe for brightness and volume. Skip intro and credits from segments your server has marked, with optional auto skip and autoplay next.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>Play on TV casting &amp; remote</h3>
+          <p>Send a movie or episode to a TV running Stagebrook, or to another Jellyfin app that accepts casting. Your phone then works as a remote for back, play, pause, ahead, and stop.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+          </div>
+          <h3>Offline downloads &amp; mobile data</h3>
+          <p>Download movies and episodes for watching away from home. Choose a lower quality on mobile data, and decide whether downloads may use mobile data.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Zero ads, zero analytics</h3>
+          <p>No ads, no analytics, no tracking, and no crash reporting. Stagebrook talks only to the Jellyfin server you choose, plus the TV or client you pick for Play on TV.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="notes">
+      <h2>Good to know</h2>
+      <p class="section-lead">Stagebrook is a player for media you already have on Jellyfin. It is a small, independent app.</p>
+      <div class="notes">
+        <article class="card">
+          <ul>
+            <li>Stagebrook plays only media from <strong>your own Jellyfin server</strong>. It does not provide movies, shows, or any other media.</li>
+            <li>It is an independent app and is <strong>not affiliated with the Jellyfin project</strong>.</li>
+            <li>Needs Android 8.0 or newer. Works with local <code>http://</code> servers and with servers reachable over <code>https://</code>.</li>
+            <li>Watch progress from offline viewing is sent to your server when you are back on your home network.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Support</h3>
+          <p>Questions or feedback: <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a></p>
+          <p style="margin-top:12px"><a href="privacy-policy.html">Privacy Policy</a> · <a href="https://github.com/devildog-8466/stagebrook">GitHub repository</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <div>Stagebrook for Android · No ads · No tracking</div>
+      <div>
+        <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a>
+        ·
+        <a href="privacy-policy.html">Privacy Policy</a>
+        ·
+        <a href="https://github.com/devildog-8466/stagebrook">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <img id="lightbox-image" alt="">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev">Previous</button>
+          <button type="button" id="lightbox-next">Next</button>
+          <button type="button" id="lightbox-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var shots = [
+        {
+          webp: "assets/01-library.webp",
+          png: "assets/01-library.png",
+          alt: "Stagebrook library screen showing Demo Movies with posters for Charge, Sintel, and Tears of Steel.",
+          caption: "Library — browse, filter, and sort"
+        },
+        {
+          webp: "assets/02-movie-detail.webp",
+          png: "assets/02-movie-detail.png",
+          alt: "Sintel movie page with Play, Play on TV, Trailer, favorites, and Download.",
+          caption: "Movie details — play, cast, trailer, download"
+        },
+        {
+          webp: "assets/03-settings.webp",
+          png: "assets/03-settings.png",
+          alt: "Settings screen with playback, skip, captions, and mobile data controls.",
+          caption: "Settings — playback and mobile data"
+        },
+        {
+          webp: "assets/04-player.webp",
+          png: "assets/04-player.png",
+          alt: "Landscape player showing Sintel with playback controls.",
+          caption: "Player — gestures, skip, and fill screen"
+        }
+      ];
+      var dialog = document.getElementById("lightbox");
+      var image = document.getElementById("lightbox-image");
+      var caption = document.getElementById("lightbox-caption");
+      var index = 0;
+      var lastFocus = null;
+      function show(i) {
+        index = (i + shots.length) % shots.length;
+        var shot = shots[index];
+        image.onerror = function () {
+          image.onerror = null;
+          image.src = shot.png;
+        };
+        image.src = shot.webp;
+        image.alt = shot.alt;
+        caption.textContent = shot.caption;
+      }
+
+      function open(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        document.getElementById("lightbox-close").focus();
+      }
+
+      function close() {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      document.querySelectorAll(".frame").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          open(Number(btn.getAttribute("data-index")));
+        });
+      });
+      document.getElementById("lightbox-prev").addEventListener("click", function () { show(index - 1); });
+      document.getElementById("lightbox-next").addEventListener("click", function () { show(index + 1); });
+      document.getElementById("lightbox-close").addEventListener("click", close);
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) close();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (!dialog.open) return;
+        if (event.key === "Escape") close();
+        if (event.key === "ArrowLeft") show(index - 1);
+        if (event.key === "ArrowRight") show(index + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
