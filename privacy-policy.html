@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Stagebrook Privacy Policy</title>
+<style>
+  :root { --bg:#111111; --fg:#f3fbf9; --muted:#c9b68a; --accent:#d9a441; --card:#1a1a1a; --line:#2a2a2a; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f7f7f5; --fg:#1b1b1b; --muted:#5f5436; --accent:#9a6f1c; --card:#ffffff; --line:#e2e2de; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 8px; color: var(--accent); }
+  ul { padding-left: 1.3em; }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: .95em; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stagebrook Privacy Policy</h1>
+<p><strong>Effective date:</strong> December 23, 2026</p>
+<p>Stagebrook is an Android app for watching movies, shows and home videos from a <strong>Jellyfin server that you (or someone you know) run</strong>. This policy explains what information Stagebrook handles and where it goes.</p>
+<h2>Summary</h2>
+<ul>
+<li>Stagebrook has <strong>no ads, no analytics, no tracking and no crash reporting</strong>.</li>
+<li>The developer does <strong>not</strong> operate any server for Stagebrook and does <strong>not</strong> receive any information from the app.</li>
+<li>Stagebrook talks only to the Jellyfin server address <strong>you enter</strong> (or pick with "Find" on your local network), plus the TV or other Jellyfin clients you choose to play on, which are reached through that same server.</li>
+<li>Sign-in details, settings and downloads are stored <strong>on your phone</strong>.</li>
+</ul>
+<h2>Information stored on your phone</h2>
+<p>Stagebrook saves the following in its private app storage on your device:</p>
+<ul>
+<li><strong>Sign-in details:</strong> the server address, your Jellyfin user ID, your user name, and the sign-in token Jellyfin gives your phone after you sign in. Your <strong>password is not saved</strong>; it is sent only to your server when you sign in. Several users can stay signed in, and each one's details are kept the same way.</li>
+<li><strong>A random device ID</strong> created by the app, and <strong>your phone's manufacturer and model name</strong>. These identify this phone to your Jellyfin server (for example in its list of devices and sessions).</li>
+<li><strong>Settings:</strong> autoplay, auto skip intros, auto skip credits, audio and caption language choices (including choices remembered for each show), mobile data video quality, and whether downloads may use mobile data.</li>
+<li><strong>Offline viewing progress:</strong> if you watch a download while the server can't be reached, the watch progress is kept on the phone and sent to your server later.</li>
+<li><strong>Downloads:</strong> videos you choose to download, saved in Stagebrook's own folder on the phone, along with a list of those downloads and their details.</li>
+</ul>
+<p>This information stays on your phone until you sign out, remove a user, delete downloads, clear the app's storage, or uninstall Stagebrook. Signing out ends the session on your server and removes that user's saved token from the phone. Android backup of app data is turned off for Stagebrook.</p>
+<h2>Information sent to your Jellyfin server</h2>
+<p>To work, Stagebrook sends requests to the Jellyfin server you choose. Depending on what you do, these include:</p>
+<ul>
+<li>your user name and password (only when you sign in with a password), or a Quick Connect request;</li>
+<li>your sign-in token, the app name ("Stagebrook Android"), the app version, the random device ID, and the phone's manufacturer and model;</li>
+<li>requests for your libraries, artwork, video streams, seek-bar preview pictures and downloads;</li>
+<li>playback activity, such as what is playing, the playback position, and watched, favorite or played status;</li>
+<li>"Play on TV" commands, which go through your Jellyfin server to the TV or other Jellyfin client you pick.</li>
+</ul>
+<p>Whoever runs that Jellyfin server controls it and any logs it keeps. If you use a server run by someone else, that person's privacy practices apply to the information the server receives.</p>
+<h2>Local network and plain HTTP</h2>
+<p>Home Jellyfin servers often use plain <code>http://</code> addresses on the local network, and Stagebrook allows these connections. On plain HTTP, traffic between your phone and the server is not encrypted, so use it on networks you trust. If your server is reachable over <code>https://</code>, you can enter that address instead.</p>
+<p>To find servers, "Find" sends a standard Jellyfin discovery message to your local network and lists the servers that answer.</p>
+<h2>Third parties</h2>
+<p>Stagebrook does not send information to the developer, advertisers, analytics providers or any other third party.</p>
+<p>The only exception is outside Stagebrook's control: if a movie or show has no trailer on your server but your server lists a trailer link on another website, tapping <strong>Trailer</strong> opens that link in your web browser. That website's own privacy policy then applies.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Internet:</strong> to connect to your Jellyfin server.</li>
+<li><strong>Network state:</strong> to tell Wi-Fi from mobile data, for the mobile data quality setting and download rules.</li>
+</ul>
+<p>Stagebrook does not ask for access to your location, contacts, camera, microphone, photos or files.</p>
+<h2>Children</h2>
+<p>Stagebrook is a client for a Jellyfin server and is not directed at children. It does not knowingly collect personal information from anyone. Access to content is controlled by the Jellyfin server and its user accounts.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the updated version will be posted at the same address with a new effective date.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <strong><a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a></strong></p>
+<p>Stagebrook is an independent client and is not affiliated with the Jellyfin project.</p>
+<footer>Stagebrook for Android</footer>
+</main>
+</body>
+</html>
