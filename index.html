@@ -7,6 +7,7 @@
   <meta name="description" content="Stagebrook is an Android player for your own Jellyfin media server. Stream, download, and play on TV. No ads, no tracking.">
   <meta name="theme-color" content="#111111">
   <title>Stagebrook — Your Jellyfin library on Android</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:title" content="Stagebrook">
@@ -169,6 +170,7 @@
       box-shadow: var(--shadow);
     }
     .hero-art img { width: 100%; }
+    section, .hero { scroll-margin-top: 84px; }
     section { padding: 28px 0 12px; }
     h2 {
       font-size: clamp(1.5rem, 3vw, 2rem);
@@ -257,7 +259,7 @@
       padding: 0;
       background: transparent;
       max-width: min(96vw, 1100px);
-      width: 100%;
+      width: max-content;
     }
     .lightbox::backdrop { background: rgba(0, 0, 0, 0.82); }
     .lightbox-inner {
@@ -267,7 +269,14 @@
       border-radius: 18px;
       overflow: hidden;
     }
-    .lightbox img { width: 100%; max-height: 78vh; object-fit: contain; background: #000; }
+    .lightbox img {
+      display: block;
+      width: auto;
+      max-width: min(96vw, 1100px);
+      max-height: 78vh;
+      margin: 0 auto;
+      background: #000;
+    }
     .lightbox-bar {
       display: flex;
       align-items: center;
@@ -295,6 +304,9 @@
       .gallery { grid-template-columns: 1fr; }
       nav.links { display: none; }
       .hero-art { order: -1; }
+      .lightbox { width: min(96vw, 1100px); }
+      .lightbox-bar { flex-direction: column; align-items: stretch; }
+      .lightbox-nav { justify-content: flex-end; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -470,7 +482,7 @@
 
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-inner">
-      <img id="lightbox-image" alt="">
+      <img id="lightbox-image" alt="" hidden>
       <div class="lightbox-bar">
         <p id="lightbox-caption"></p>
         <div class="lightbox-nav">
@@ -522,6 +534,7 @@
           image.onerror = null;
           image.src = shot.png;
         };
+        image.hidden = false;
         image.src = shot.webp;
         image.alt = shot.alt;
         caption.textContent = shot.caption;
