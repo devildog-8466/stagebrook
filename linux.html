@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Stagebrook for Linux: a Debian, Ubuntu, and Linux Mint Jellyfin client. Download the 1.0.0-59 .deb package.">
+  <meta name="theme-color" content="#111111">
+  <title>Stagebrook for Linux — Debian, Ubuntu, and Linux Mint</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:title" content="Stagebrook for Linux">
+  <meta property="og:description" content="Download Stagebrook 1.0.0-59 for Debian, Ubuntu, and Linux Mint.">
+  <meta property="og:image" content="https://devildog-8466.github.io/stagebrook/assets/feature-graphic-1024x500.png">
+  <meta property="og:url" content="https://devildog-8466.github.io/stagebrook/linux.html">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --bg: #111111;
+      --fg: #f3fbf9;
+      --muted: #c9b68a;
+      --accent: #d9a441;
+      --card: #1a1a1a;
+      --line: #2a2a2a;
+      --hero-glow: rgba(217, 164, 65, 0.16);
+      --teal-glow: rgba(20, 92, 102, 0.28);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --nav: rgba(17, 17, 17, 0.86);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f7f5;
+        --fg: #1b1b1b;
+        --muted: #5f5436;
+        --accent: #9a6f1c;
+        --card: #ffffff;
+        --line: #e2e2de;
+        --hero-glow: rgba(154, 111, 28, 0.12);
+        --teal-glow: rgba(20, 92, 102, 0.12);
+        --shadow: 0 18px 40px rgba(40, 32, 16, 0.12);
+        --nav: rgba(247, 247, 245, 0.9);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 480px at 12% -10%, var(--teal-glow), transparent 60%),
+        radial-gradient(900px 420px at 92% 8%, var(--hero-glow), transparent 55%),
+        var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: .95em; overflow-wrap: anywhere; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: var(--accent);
+      color: #111;
+      padding: 8px 12px;
+      border-radius: 8px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header.site {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: var(--nav);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    nav.links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav.links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav.links a:hover, nav.links a:focus-visible, nav.links a[aria-current="page"] { color: var(--accent); }
+    .hero { padding: 56px 0 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 14px;
+      letter-spacing: -0.03em;
+    }
+    .tagline {
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 42ch;
+    }
+    .badges, .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge, .pill, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--line);
+    }
+    .badge { background: var(--card); color: var(--fg); }
+    .cta { margin-top: 22px; }
+    .btn {
+      background: var(--accent);
+      color: #16120a;
+      border-color: transparent;
+      font-weight: 700;
+      padding: 11px 18px;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--line);
+      font-weight: 600;
+    }
+    .pill {
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-grid > *,
+    .card,
+    .steps,
+    .req,
+    .notes,
+    .features {
+      min-width: 0;
+    }
+    .hero-art {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      padding: 28px 24px 24px;
+    }
+    .pkg-mark {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      margin-bottom: 18px;
+    }
+    .pkg-name {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .pkg-file {
+      margin: 0 0 16px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0;
+    }
+    .meta div {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .meta dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .meta dd { margin: 2px 0 0; font-weight: 650; }
+    section, .hero { scroll-margin-top: 84px; }
+    section { padding: 28px 0 12px; }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .section-lead { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+    }
+    .card h3 { margin: 10px 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(217, 164, 65, 0.12);
+      color: var(--accent);
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .steps ol { margin: 0; padding-left: 1.2em; color: var(--muted); }
+    .steps li + li { margin-top: 10px; }
+    pre {
+      margin: 12px 0 0;
+      max-width: 100%;
+      padding: 14px 16px;
+      overflow-x: auto;
+      background: #0c0c0c;
+      color: #f3fbf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    @media (prefers-color-scheme: light) {
+      pre { background: #1b1b1b; }
+    }
+    pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .checksum {
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+    }
+    .req {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    .req ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+    .req li + li { margin-top: 8px; }
+    .notes {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+    .notes ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+    .notes li + li { margin-top: 8px; }
+    footer.site {
+      margin-top: 36px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot a { color: var(--muted); }
+    .foot a:hover { color: var(--accent); }
+    @media (max-width: 900px) {
+      .hero-grid, .notes, .features, .steps, .req { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 36px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(1120px, calc(100% - 28px)); }
+      .nav {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 12px 0;
+      }
+      nav.links {
+        width: 100%;
+        gap: 8px 12px;
+      }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="assets/play-store-icon-512x512.webp" alt="" width="36" height="36">
+        Stagebrook
+      </a>
+      <nav class="links" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="linux.html" aria-current="page">Linux</a>
+        <a href="#install">Install</a>
+        <a href="#features">Features</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="https://github.com/devildog-8466/stagebrook">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Linux Jellyfin client</p>
+          <h1>Stagebrook for Linux</h1>
+          <p class="tagline">Your Jellyfin library on Debian, Ubuntu, and Linux Mint. Version 1.0.0-59, Architecture: all.</p>
+          <div class="badges" aria-label="Highlights">
+            <span class="badge">Debian · Ubuntu · Linux Mint</span>
+            <span class="badge">Architecture: all</span>
+            <span class="badge">Self-Hosted Jellyfin</span>
+          </div>
+          <div class="cta">
+            <a class="btn" href="./downloads/stagebrook_1.0.0-59_all.deb" download>Download .deb 1.0.0-59</a>
+            <a class="btn secondary" href="#install">Install instructions</a>
+            <a class="btn secondary" href="index.html">Android</a>
+          </div>
+        </div>
+        <aside class="hero-art" aria-label="Package details">
+          <img class="pkg-mark" src="assets/play-store-icon-512x512.webp" alt="" width="88" height="88">
+          <p class="pkg-name">stagebrook_1.0.0-59_all.deb</p>
+          <p class="pkg-file">Direct download for Debian, Ubuntu, and Linux Mint.</p>
+          <dl class="meta">
+            <div>
+              <dt>Version</dt>
+              <dd>1.0.0-59</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>all</dd>
+            </div>
+            <div>
+              <dt>Package</dt>
+              <dd>stagebrook</dd>
+            </div>
+            <div>
+              <dt>Section</dt>
+              <dd>video</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="install">
+      <h2>Install the .deb</h2>
+      <p class="section-lead">Download the package, then install it from the folder where it landed. <code>apt</code> is recommended because it pulls dependencies automatically.</p>
+      <div class="steps">
+        <article class="card">
+          <h3>Recommended: apt</h3>
+          <p>Installs Stagebrook and the packages it needs in one step.</p>
+          <pre><code>sudo apt install ./stagebrook_1.0.0-59_all.deb</code></pre>
+        </article>
+        <article class="card">
+          <h3>Alternative: dpkg</h3>
+          <p>Installs the package file. If a dependency is missing, follow with <code>sudo apt -f install</code>.</p>
+          <pre><code>sudo dpkg -i stagebrook_1.0.0-59_all.deb</code></pre>
+        </article>
+      </div>
+      <article class="card" style="margin-top:16px">
+        <h3>Verify the download</h3>
+        <p>Check the SHA-256 checksum before you install.</p>
+        <pre><code>sha256sum stagebrook_1.0.0-59_all.deb</code></pre>
+        <p class="checksum">90870939dd5f1e9d40ed8140c627eb45256ae03180004081fb692192aa490e91</p>
+      </article>
+    </section>
+
+    <section class="wrap" id="requirements">
+      <h2>Requirements</h2>
+      <p class="section-lead">Taken from the package control file for Stagebrook 1.0.0-59. Playback uses <code>mpv</code> by default; other players are optional.</p>
+      <div class="req">
+        <article class="card">
+          <h3>Depends</h3>
+          <ul>
+            <li><code>python3</code> (&gt;= 3.11)</li>
+            <li><code>python3-gi</code></li>
+            <li><code>gir1.2-gtk-3.0</code></li>
+            <li><code>gir1.2-gdkpixbuf-2.0</code></li>
+            <li><code>mpv</code></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Optional players</h3>
+          <ul>
+            <li>VLC</li>
+            <li>Celluloid</li>
+            <li>Haruna</li>
+            <li>SMPlayer</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="features">
+      <h2>What 1.0.0-59 does</h2>
+      <p class="section-lead">A focused desktop client for the Jellyfin server you already run. Sign in, browse your library, and play with mpv or another player you choose.</p>
+      <div class="features">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="10" rx="1.5"/><rect x="14" y="4" width="7" height="10" rx="1.5"/><path d="M3 18h18"/></svg>
+          </div>
+          <h3>Library browsing</h3>
+          <p>Browse Movies, Shows, Music (Artist → Album → Track), Collections, Playlists, Home, Continue Watching, and a dedicated Favorites sidebar entry, plus Live TV channels and DVR recordings.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l5-2.5-5-2.5z"/></svg>
+          </div>
+          <h3>Playback and skip</h3>
+          <p>Play with mpv, including seek-bar previews, Intro Skipper Skip intro, Auto skip intros, Auto skip credits, and early Up next across single episodes and Play all / Shuffle. VLC, Celluloid, Haruna, and SMPlayer are also supported.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/></svg>
+          </div>
+          <h3>Tracks, versions, and cast</h3>
+          <p>Preferred audio and caption languages, per-show remembered track choices, a multi-version picker (for example 4K vs 1080p), clickable cast pills, and "More like this".</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <h3>Cast in and Play on…</h3>
+          <p>Cast to Stagebrook from phones and browsers, or cast out with Play on… to other Jellyfin clients. A Remote Control bar stays available while another device is playing.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          </div>
+          <h3>Sign-in, discovery, and admin</h3>
+          <p>Find servers on the local network (UDP port 7359). Sign in with a password or Quick Connect, switch users across multiple saved accounts, use the dark theme and keyboard navigation, and open full Jellyfin Server administration if you are an admin.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Token-safe playback</h3>
+          <p>The sign-in token never appears on a player's command line. Stagebrook talks to the Jellyfin server you choose, then hands playback to mpv or another supported player.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="notes">
+      <h2>Good to know</h2>
+      <p class="section-lead">Stagebrook is a player for media you already have on Jellyfin. It is a small, independent app.</p>
+      <div class="notes">
+        <article class="card">
+          <ul>
+            <li>Stagebrook plays only media from <strong>your own Jellyfin server</strong>. It does not provide movies, shows, or any other media.</li>
+            <li>It is an independent app and is <strong>not affiliated with the Jellyfin project</strong>.</li>
+            <li>This package is for Debian, Ubuntu, and Linux Mint. Architecture is <code>all</code>.</li>
+            <li>The package replaces the older <code>stagefin</code> and <code>theatrum</code> names.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Support</h3>
+          <p>Questions or feedback: <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a></p>
+          <p style="margin-top:12px"><a href="index.html">Home</a> · <a href="privacy-policy.html">Privacy Policy</a> · <a href="https://github.com/devildog-8466/stagebrook">GitHub repository</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <div>Stagebrook for Linux · Debian, Ubuntu, and Linux Mint</div>
+      <div>
+        <a href="index.html">Home</a>
+        ·
+        <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a>
+        ·
+        <a href="privacy-policy.html">Privacy Policy</a>
+        ·
+        <a href="https://github.com/devildog-8466/stagebrook">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
