@@ -4,15 +4,21 @@
 
 # Stagebrook
 
-**Your Jellyfin library on Android: stream, download and play on TV.**
+**Your Jellyfin library on Android and Linux.**
 
-Stagebrook is an Android player for a Jellyfin media server that you (or someone you know) run. Sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV.
+Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint.
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
+- Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
+- Linux package `1.0.0-59`: [downloads/stagebrook_1.0.0-59_all.deb](downloads/stagebrook_1.0.0-59_all.deb)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+** · **Linux `.deb` 1.0.0-59** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+
+## Linux
+
+Download [`stagebrook_1.0.0-59_all.deb`](downloads/stagebrook_1.0.0-59_all.deb) and install it with `sudo apt install ./stagebrook_1.0.0-59_all.deb`. See [linux.html](linux.html) for checksums, requirements, and features.
 
 ## Features
 
