@@ -167,7 +167,9 @@
     .steps,
     .req,
     .notes,
-    .features {
+    .features,
+    .gallery,
+    .shot {
       min-width: 0;
     }
     .hero-art {
@@ -295,6 +297,77 @@
     }
     .notes ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
     .notes li + li { margin-top: 8px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 12px 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .frame {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #070707;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: zoom-in;
+      border: 1px solid #2a2a2a;
+    }
+    .frame img { width: 100%; height: auto; }
+    .shot figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .shot figcaption strong { display: block; color: var(--fg); font-size: 1rem; }
+    .lightbox {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: min(96vw, 1280px);
+      width: max-content;
+    }
+    .lightbox::backdrop { background: rgba(0, 0, 0, 0.82); }
+    .lightbox-inner {
+      background: #111;
+      color: #f3fbf9;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .lightbox img {
+      display: block;
+      width: auto;
+      max-width: min(96vw, 1280px);
+      max-height: 78vh;
+      margin: 0 auto;
+      background: #000;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+    }
+    .lightbox-bar p { margin: 0; color: #c9b68a; }
+    .lightbox-bar button {
+      background: #1a1a1a;
+      color: #f3fbf9;
+      border: 1px solid #2a2a2a;
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .lightbox-nav { display: flex; gap: 8px; }
     footer.site {
       margin-top: 36px;
       padding: 28px 0 40px;
@@ -310,7 +383,7 @@
     .foot a { color: var(--muted); }
     .foot a:hover { color: var(--accent); }
     @media (max-width: 900px) {
-      .hero-grid, .notes, .features, .steps, .req { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid, .notes, .features, .steps, .req, .gallery { grid-template-columns: minmax(0, 1fr); }
       .hero { padding-top: 36px; }
     }
     @media (max-width: 640px) {
@@ -325,6 +398,9 @@
         gap: 8px 12px;
       }
       .meta { grid-template-columns: 1fr; }
+      .lightbox { width: min(96vw, 1280px); }
+      .lightbox-bar { flex-direction: column; align-items: stretch; }
+      .lightbox-nav { justify-content: flex-end; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -339,6 +415,7 @@
       <nav class="links" aria-label="Site">
         <a href="index.html">Home</a>
         <a href="linux.html" aria-current="page">Linux</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#install">Install</a>
         <a href="#features">Features</a>
         <a href="privacy-policy.html">Privacy</a>
@@ -388,6 +465,49 @@
             </div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="screenshots">
+      <h2>See it on Linux</h2>
+      <p class="section-lead">Home, Movies, title details, and Favorites. These screenshots show Stagebrook 1.0.0-59 on Linux connected to a Jellyfin demo server. Click any screenshot to zoom.</p>
+      <div class="gallery">
+        <figure class="shot">
+          <button class="frame" type="button" data-index="0" aria-label="Zoom Home screenshot">
+            <picture>
+              <source srcset="assets/linux-home-web.webp" type="image/webp">
+              <img src="assets/linux-home.png" width="1440" height="826" alt="Stagebrook Home on Linux with sidebar links for Home, Continue Watching, Favorites, Movies, Music, Playlists, and Shows, plus Continue Watching and Favorites rows.">
+            </picture>
+          </button>
+          <figcaption><strong>Home</strong>Sidebar, Continue Watching, and Favorites.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="1" aria-label="Zoom Movies screenshot">
+            <picture>
+              <source srcset="assets/linux-library-web.webp" type="image/webp">
+              <img src="assets/linux-library.png" width="1440" height="940" alt="Movies library list with Unwatched, Filter, Sort, Play all, and Shuffle in the toolbar.">
+            </picture>
+          </button>
+          <figcaption><strong>Movies</strong>Unwatched, Filter, Sort, Play all, and Shuffle.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="2" aria-label="Zoom title details screenshot">
+            <picture>
+              <source srcset="assets/linux-detail-web.webp" type="image/webp">
+              <img src="assets/linux-detail.png" width="1000" height="980" alt="Dracula (1931) title details with poster and backdrop header, Favorite, Play on, Trailer, clickable cast pills, More like this, and Version selector.">
+            </picture>
+          </button>
+          <figcaption><strong>Title details</strong>Favorite, Play on…, Trailer, cast, More like this, and Version.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="3" aria-label="Zoom Favorites screenshot">
+            <picture>
+              <source srcset="assets/linux-favorites-web.webp" type="image/webp">
+              <img src="assets/linux-favorites.png" width="1440" height="900" alt="Favorites sidebar view with a poster grid and Sort, Play all, and Shuffle controls.">
+            </picture>
+          </button>
+          <figcaption><strong>Favorites</strong>Poster grid with Sort, Play all, and Shuffle.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -524,5 +644,99 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <img id="lightbox-image" alt="" hidden>
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev">Previous</button>
+          <button type="button" id="lightbox-next">Next</button>
+          <button type="button" id="lightbox-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var shots = [
+        {
+          webp: "assets/linux-home.webp",
+          png: "assets/linux-home.png",
+          alt: "Stagebrook Home on Linux with sidebar, Continue Watching, and Favorites.",
+          caption: "Home — sidebar, Continue Watching, and Favorites"
+        },
+        {
+          webp: "assets/linux-library.webp",
+          png: "assets/linux-library.png",
+          alt: "Movies library list with Unwatched, Filter, Sort, Play all, and Shuffle.",
+          caption: "Movies — Unwatched, Filter, Sort, Play all, and Shuffle"
+        },
+        {
+          webp: "assets/linux-detail.webp",
+          png: "assets/linux-detail.png",
+          alt: "Dracula (1931) title details with Favorite, Play on, Trailer, cast, More like this, and Version.",
+          caption: "Title details — Favorite, Play on…, Trailer, cast, and Version"
+        },
+        {
+          webp: "assets/linux-favorites.webp",
+          png: "assets/linux-favorites.png",
+          alt: "Favorites sidebar view with poster grid, Sort, Play all, and Shuffle.",
+          caption: "Favorites — poster grid with Sort, Play all, and Shuffle"
+        }
+      ];
+      var dialog = document.getElementById("lightbox");
+      var image = document.getElementById("lightbox-image");
+      var caption = document.getElementById("lightbox-caption");
+      var index = 0;
+      var lastFocus = null;
+      function show(i) {
+        index = (i + shots.length) % shots.length;
+        var shot = shots[index];
+        image.onerror = function () {
+          image.onerror = null;
+          image.src = shot.png;
+        };
+        image.hidden = false;
+        image.src = shot.webp;
+        image.alt = shot.alt;
+        caption.textContent = shot.caption;
+      }
+
+      function open(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        document.getElementById("lightbox-close").focus();
+      }
+
+      function close() {
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      document.querySelectorAll(".frame").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          open(Number(btn.getAttribute("data-index")));
+        });
+      });
+      document.getElementById("lightbox-prev").addEventListener("click", function () { show(index - 1); });
+      document.getElementById("lightbox-next").addEventListener("click", function () { show(index + 1); });
+      document.getElementById("lightbox-close").addEventListener("click", close);
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) close();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (!dialog.open) return;
+        if (event.key === "Escape") close();
+        if (event.key === "ArrowLeft") show(index - 1);
+        if (event.key === "ArrowRight") show(index + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
