@@ -10,15 +10,15 @@ Stagebrook is a player for a Jellyfin media server that you (or someone you know
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
-- Linux package `1.0.0-59`: [downloads/stagebrook_1.0.0-59_all.deb](downloads/stagebrook_1.0.0-59_all.deb)
+- Linux package `1.0.0-60`: [downloads/stagebrook_1.0.0-60_all.deb](downloads/stagebrook_1.0.0-60_all.deb)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+** · **Linux `.deb` 1.0.0-59** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+** · **Linux `.deb` 1.0.0-60** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Linux
 
-Download [`stagebrook_1.0.0-59_all.deb`](downloads/stagebrook_1.0.0-59_all.deb) and install it with `sudo apt install ./stagebrook_1.0.0-59_all.deb`. See [linux.html](linux.html) for checksums, requirements, and features.
+Download [`stagebrook_1.0.0-60_all.deb`](downloads/stagebrook_1.0.0-60_all.deb) (~300 KB, 307,182 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-60_all.deb`. SHA-256: `f1acc9ae6f9a2c9f30c9268533baafc1a587af121a6c4762f954fac9a69cb7d2`. See [linux.html](linux.html) for checksums, requirements, and features.
 
 ## Features
 
