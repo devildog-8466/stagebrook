@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devildog-8466.github.io/stagebrook/sitemap.xml
