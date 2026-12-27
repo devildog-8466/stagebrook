@@ -12,11 +12,11 @@ Stagebrook is a player for a Jellyfin media server that you (or someone you know
 - Android APK `1.6.1`: [Stagebrook-1.6.1.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.6.1/Stagebrook-1.6.1.apk)
 - Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
-- Linux package `1.0.0-60`: [downloads/stagebrook_1.0.0-60_all.deb](downloads/stagebrook_1.0.0-60_all.deb)
+- Linux package `1.0.0-61`: [downloads/stagebrook_1.0.0-61_all.deb](downloads/stagebrook_1.0.0-61_all.deb)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.6.1** · **Linux `.deb` 1.0.0-60** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.6.1** · **Linux `.deb` 1.0.0-61** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
@@ -24,7 +24,7 @@ Download [`Stagebrook-1.6.1.apk`](https://github.com/devildog-8466/stagebrook/re
 
 ## Linux
 
-Download [`stagebrook_1.0.0-60_all.deb`](downloads/stagebrook_1.0.0-60_all.deb) (~300 KB, 307,182 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-60_all.deb`. SHA-256: `f1acc9ae6f9a2c9f30c9268533baafc1a587af121a6c4762f954fac9a69cb7d2`. See [linux.html](linux.html) for checksums, requirements, and features.
+Download [`stagebrook_1.0.0-61_all.deb`](downloads/stagebrook_1.0.0-61_all.deb) (~310 KB, 317,724 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-61_all.deb`. SHA-256: `5a6940d750d39772d31aaf10707f6a35a8eb6e7085ff3d9d414326b43e2b3835`. See [linux.html](linux.html) for checksums, requirements, and features.
 
 ## Features
 
