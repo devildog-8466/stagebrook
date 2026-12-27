@@ -145,6 +145,26 @@
     }
     .badge { background: var(--card); color: var(--fg); }
     .cta { margin-top: 22px; }
+    .download-meta {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 46ch;
+    }
+    .download-meta a { color: var(--accent); }
+    .checksum {
+      margin: 8px 0 0;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--fg);
+    }
+    .hero-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     .btn {
       background: var(--accent);
       color: #16120a;
@@ -320,6 +340,7 @@
         Stagebrook
       </a>
       <nav class="links" aria-label="Page">
+        <a href="#android">Android</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#features">Features</a>
         <a href="linux.html">Linux</a>
@@ -338,16 +359,21 @@
           <p class="tagline">Your Jellyfin library on Android and Linux: stream, download, play on TV, or install the .deb.</p>
           <div class="badges" aria-label="Highlights">
             <span class="badge">Android 8.0+</span>
+            <span class="badge">APK 1.6.1</span>
             <span class="badge">Linux .deb</span>
             <span class="badge">No Ads · No Tracking</span>
             <span class="badge">Self-Hosted Jellyfin</span>
           </div>
           <div class="cta">
-            <span class="pill">Google Play · Coming soon</span>
+            <a class="btn" href="https://github.com/devildog-8466/stagebrook/releases/download/android-v1.6.1/Stagebrook-1.6.1.apk">Download APK 1.6.1</a>
             <a class="btn" href="linux.html">Linux .deb</a>
+            <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1">Android release</a>
             <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook">View on GitHub</a>
             <a class="btn secondary" href="privacy-policy.html">Privacy Policy</a>
           </div>
+          <p class="download-meta">Android 1.6.1 · <code>org.poppy.stagebrook</code> · versionCode 10 · 2.8 MB (2,932,102 bytes). <a href="https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1">GitHub Release</a></p>
+          <p class="checksum">SHA-256: cbbddb4ed5a34c4c6da084011b3c5ede530ed0dd5ce52ab2cdaf82a4a87fd7d8</p>
+          <p class="hero-note">Google Play coming soon.</p>
         </div>
         <div class="hero-art">
           <picture>
@@ -356,6 +382,19 @@
           </picture>
         </div>
       </div>
+    </section>
+
+    <section class="wrap" id="android">
+      <h2>Android APK</h2>
+      <p class="section-lead">Stagebrook 1.6.1 is available as a direct APK for Android 8.0 and newer. Google Play is coming soon.</p>
+      <article class="card">
+        <h3>Download Stagebrook-1.6.1.apk</h3>
+        <p>Package <code>org.poppy.stagebrook</code>, version 1.6.1 (versionCode 10). Size: 2.8 MB (2,932,102 bytes). SHA-256: <code>cbbddb4ed5a34c4c6da084011b3c5ede530ed0dd5ce52ab2cdaf82a4a87fd7d8</code>. Open the APK on your device to install. Release notes and the same checksum are on the <a href="https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1">GitHub Release</a> page.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/devildog-8466/stagebrook/releases/download/android-v1.6.1/Stagebrook-1.6.1.apk">Download Stagebrook-1.6.1.apk</a>
+          <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.6.1">View the GitHub Release</a>
+        </div>
+      </article>
     </section>
 
     <section class="wrap" id="linux">
@@ -488,6 +527,8 @@
     <div class="wrap foot">
       <div>Stagebrook for Android and Linux · No ads · No tracking</div>
       <div>
+        <a href="https://github.com/devildog-8466/stagebrook/releases/download/android-v1.6.1/Stagebrook-1.6.1.apk">Android APK</a>
+        ·
         <a href="linux.html">Linux .deb</a>
         ·
         <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a>
