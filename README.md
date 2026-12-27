@@ -24,7 +24,7 @@ Download [`Stagebrook-1.6.1.apk`](https://github.com/devildog-8466/stagebrook/re
 
 ## Linux
 
-Download [`stagebrook_1.0.0-61_all.deb`](downloads/stagebrook_1.0.0-61_all.deb) (~310 KB, 317,724 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-61_all.deb`. SHA-256: `5a6940d750d39772d31aaf10707f6a35a8eb6e7085ff3d9d414326b43e2b3835`. See [linux.html](linux.html) for checksums, requirements, and features.
+Download [`stagebrook_1.0.0-61_all.deb`](downloads/stagebrook_1.0.0-61_all.deb) (~310 KB, 317,746 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-61_all.deb`. SHA-256: `7785f7a93306db079e057ecb645117ef7de1bd308d731b7b7c7c09c29dc7c615`. See [linux.html](linux.html) for checksums, requirements, and features.
 
 ## Features
 
