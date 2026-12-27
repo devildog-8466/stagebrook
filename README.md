@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/feature-graphic-1024x500.png" alt="Stagebrook — Your Jellyfin library, on Android" width="820">
+  <img src="assets/feature-graphic-1024x500.png" alt="Stagebrook — Your Jellyfin library, on Android & Linux" width="820">
 </p>
 
 # Stagebrook
