@@ -1,15 +1,13 @@
-Stagebrook 1.7.0 (`org.poppy.stagebrook`, versionCode 11) for Android 8.0+.
+Stagebrook 1.7.1 (`org.poppy.stagebrook`, versionCode 12) for Android 8.0+.
 
 ### What's new
-- Chromecast support in the Google Play build.
-- Music library browsing with background playback.
-- Live TV channels, guide, and recordings.
-- Details page parity with the Linux app.
+- Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie.
+- About now credits Devil Dog AppWorks LLC.
 
 ### Install
-Download `Stagebrook-1.7.0.apk` below (2.9 MB, 3,047,178 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
+Download `Stagebrook-1.7.1.apk` below (2.9 MB, 3,047,178 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
 
 ### Checksum (SHA-256)
-`e9ebee52f3645456b0d24251b137c86ba787e7572b40a8321286de9f89278cbe`
+`ff8c41aeaab11aa90c1fe7128a33df09d7adc6ff9f5cbf03032bc43b5c4671f9`
 
 See the [Stagebrook site](https://devildog-8466.github.io/stagebrook/) for screenshots and features.
