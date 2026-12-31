@@ -1,0 +1,32 @@
+name: Publish Android release
+
+on:
+  push:
+    tags:
+      - 'android-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#android-v}"
+          apk="downloads/Stagebrook-$version.apk"
+          test -f "$apk"
+          notes=".github/android-release-notes.md"
+          test -f "$notes"
+          gh release create "$GITHUB_REF_NAME" "$apk" \
+            --verify-tag \
+            --target "$GITHUB_SHA" \
+            --title "Stagebrook $version (Android APK)" \
+            --notes-file "$notes" \
+            --latest=false
