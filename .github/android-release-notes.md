@@ -1,13 +1,12 @@
-Stagebrook 1.7.1 (`org.poppy.stagebrook`, versionCode 12) for Android 8.0+.
+Stagebrook 1.7.2 (`org.poppy.stagebrook`, versionCode 13) for Android 8.0+.
 
 ### What's new
-- Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie.
-- About now credits Devil Dog AppWorks LLC.
+- Privacy policy link in About, Settings and sign-in; generic sign-in example address.
 
 ### Install
-Download `Stagebrook-1.7.1.apk` below (2.9 MB, 3,047,178 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
+Download `Stagebrook-1.7.2.apk` below (2.9 MB, 3,063,562 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
 
 ### Checksum (SHA-256)
-`ff8c41aeaab11aa90c1fe7128a33df09d7adc6ff9f5cbf03032bc43b5c4671f9`
+`c55b5854401054144681f643fc11e45198b14f5189e5abfc2fb1ffcaf895c1b8`
 
 See the [Stagebrook site](https://devildog-8466.github.io/stagebrook/) for screenshots and features.

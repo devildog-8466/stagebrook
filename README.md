@@ -9,22 +9,22 @@
 Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint.
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
-- Android APK `1.7.1`: [Stagebrook-1.7.1.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.1/Stagebrook-1.7.1.apk)
-- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.1](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.1)
+- Android APK `1.7.2`: [Stagebrook-1.7.2.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.2/Stagebrook-1.7.2.apk)
+- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
 - Linux package `1.0.0-64`: [downloads/stagebrook_1.0.0-64_all.deb](downloads/stagebrook_1.0.0-64_all.deb)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.7.1** · **Linux `.deb` 1.0.0-64** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.7.2** · **Linux `.deb` 1.0.0-64** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
-Download [`Stagebrook-1.7.1.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.1/Stagebrook-1.7.1.apk) (2.9 MB, 3,047,178 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.1` (`versionCode 12`). SHA-256: `ff8c41aeaab11aa90c1fe7128a33df09d7adc6ff9f5cbf03032bc43b5c4671f9`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.1) for install notes. Google Play coming soon.
+Download [`Stagebrook-1.7.2.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.2/Stagebrook-1.7.2.apk) (2.9 MB, 3,063,562 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.2` (`versionCode 13`). SHA-256: `c55b5854401054144681f643fc11e45198b14f5189e5abfc2fb1ffcaf895c1b8`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2) for install notes. Google Play coming soon.
 
-Alternate download: [Stagebrook-1.7.1.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.1.apk).
+Alternate download: [Stagebrook-1.7.2.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.2.apk).
 
-**What's new in Android 1.7.1:** Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie. About now credits Devil Dog AppWorks LLC.
+**What's new in Android 1.7.2:** Privacy policy link in About, Settings and sign-in; generic sign-in example address.
 
 ## Linux
 
