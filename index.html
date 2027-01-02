@@ -368,12 +368,14 @@
             <span class="badge">Android 8.0+</span>
             <span class="badge">APK 1.7.2</span>
             <span class="badge">Linux .deb</span>
+            <span class="badge">Linux AppImage</span>
             <span class="badge">No Ads · No Tracking</span>
             <span class="badge">Self-Hosted Jellyfin</span>
           </div>
           <div class="cta">
             <a class="btn" href="https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.2/Stagebrook-1.7.2.apk">Download APK 1.7.2</a>
             <a class="btn" href="linux.html">Linux .deb</a>
+            <a class="btn" href="linux.html#appimage">Linux AppImage</a>
             <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2">Android release</a>
             <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook">View on GitHub</a>
             <a class="btn secondary" href="privacy-policy.html">Privacy Policy</a>
@@ -411,14 +413,26 @@
 
     <section class="wrap" id="linux">
       <h2>Also on Linux</h2>
-      <p class="section-lead">Stagebrook 1.0.0-64 is available as a Debian package for Debian, Ubuntu, and Linux Mint. Architecture: all.</p>
+      <p class="section-lead">Stagebrook 1.0.0-66 is available as a Debian package for Debian, Ubuntu, and Linux Mint (Architecture: all), and as an AppImage for other 64-bit Linux distributions.</p>
       <article class="card">
         <h3>Download the Linux .deb</h3>
-        <p><strong>What's new in 1.0.0-64:</strong> Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie. Available in the mpv player. About now credits Devil Dog AppWorks LLC.</p>
-        <p>Install with <code>sudo apt install ./stagebrook_1.0.0-64_all.deb</code> (~331 KB, 339,038 bytes). SHA-256: <code>67b2bb8f9f582a18f8c60bc0c9e9cf79d6383478c817a72e56a691e0081c5347</code>. The Linux page has checksums, requirements, and the 1.0.0-64 feature list.</p>
+        <p><strong>What's new in 1.0.0-66:</strong> Sleep timer with Off, End of episode, and 15, 30, 45, 60, or 90 minutes. Audio fades out over 30 seconds before playback pauses. Open it with the Sleep button in the player or Sleep timer in the main menu. A new AppImage brings Stagebrook to other Linux distributions, and the sleep timer no longer incorrectly reports that it is not available while casting.</p>
+        <p><strong>Previously in 1.0.0-64:</strong> Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie. Available in the mpv player. About now credits Devil Dog AppWorks LLC.</p>
+        <p>Install with <code>sudo apt install ./stagebrook_1.0.0-66_all.deb</code> (~335 KB, 343,446 bytes). SHA-256: <code>3c6f1f95cc899dbadedaf6482e273c80265173c64f484dc26e3868e66d0dd5c3</code>. The Linux page has checksums, requirements, and the 1.0.0-66 feature list.</p>
         <div class="cta">
           <a class="btn" href="linux.html">Open the Linux page</a>
-          <a class="btn secondary" href="./downloads/stagebrook_1.0.0-64_all.deb" download>Download stagebrook_1.0.0-64_all.deb</a>
+          <a class="btn secondary" href="./downloads/stagebrook_1.0.0-66_all.deb" download>Download stagebrook_1.0.0-66_all.deb</a>
+        </div>
+      </article>
+      <article class="card" id="appimage" style="margin-top:16px">
+        <h3>Other Linux distros (AppImage)</h3>
+        <p>Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed.</p>
+        <p>Open a terminal in the download folder, then run <code>chmod +x Stagebrook-1.0.0-66-x86_64.AppImage</code> followed by <code>./Stagebrook-1.0.0-66-x86_64.AppImage</code>.</p>
+        <p>Running it directly requires FUSE and libfuse2. Without FUSE, run <code>./Stagebrook-1.0.0-66-x86_64.AppImage --appimage-extract-and-run</code>. On Wayland, it runs through XWayland.</p>
+        <p>Version 1.0.0-66 · ~98 MB (102,435,320 bytes). SHA-256: <code>1538737b12926695fdbc780b0ac98a5ee0302feb22ff6e9219b3394dd33f5343</code></p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-66/Stagebrook-1.0.0-66-x86_64.AppImage">Download AppImage 1.0.0-66</a>
+          <a class="btn secondary" href="https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-66">Linux GitHub Release</a>
         </div>
       </article>
     </section>
@@ -543,6 +557,8 @@
         <a href="https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.2/Stagebrook-1.7.2.apk">Android APK</a>
         ·
         <a href="linux.html">Linux .deb</a>
+        ·
+        <a href="linux.html#appimage">Linux AppImage</a>
         ·
         <a href="mailto:stagebrook-dev@proton.me">stagebrook-dev@proton.me</a>
         ·

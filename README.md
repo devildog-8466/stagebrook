@@ -6,17 +6,18 @@
 
 **Your Jellyfin library on Android and Linux.**
 
-Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint.
+Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint, or run the AppImage on other distributions.
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
 - Android APK `1.7.2`: [Stagebrook-1.7.2.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.2/Stagebrook-1.7.2.apk)
 - Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.2)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
-- Linux package `1.0.0-64`: [downloads/stagebrook_1.0.0-64_all.deb](downloads/stagebrook_1.0.0-64_all.deb)
+- Linux package `1.0.0-66`: [downloads/stagebrook_1.0.0-66_all.deb](downloads/stagebrook_1.0.0-66_all.deb)
+- Other Linux distros (AppImage) `1.0.0-66`: [Stagebrook-1.0.0-66-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-66/Stagebrook-1.0.0-66-x86_64.AppImage) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-66)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.7.2** · **Linux `.deb` 1.0.0-64** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.7.2** · **Linux `.deb` 1.0.0-66** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
@@ -28,9 +29,22 @@ Alternate download: [Stagebrook-1.7.2.apk mirror](https://devildog-8466.github.i
 
 ## Linux
 
-Download [`stagebrook_1.0.0-64_all.deb`](downloads/stagebrook_1.0.0-64_all.deb) (~331 KB, 339,038 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-64_all.deb`. SHA-256: `67b2bb8f9f582a18f8c60bc0c9e9cf79d6383478c817a72e56a691e0081c5347`. See [linux.html](linux.html) for checksums, requirements, and features.
+Download [`stagebrook_1.0.0-66_all.deb`](downloads/stagebrook_1.0.0-66_all.deb) (~335 KB, 343,446 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-66_all.deb`. SHA-256: `3c6f1f95cc899dbadedaf6482e273c80265173c64f484dc26e3868e66d0dd5c3`. See [linux.html](linux.html) for checksums, requirements, and features.
 
-**What's new in Linux 1.0.0-64:** Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie. Available in the mpv player. About now credits Devil Dog AppWorks LLC.
+### Other Linux distros (AppImage)
+
+Download [`Stagebrook-1.0.0-66-x86_64.AppImage`](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-66/Stagebrook-1.0.0-66-x86_64.AppImage) (~98 MB, 102,435,320 bytes). SHA-256: `1538737b12926695fdbc780b0ac98a5ee0302feb22ff6e9219b3394dd33f5343`. Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed. On Wayland, it runs through XWayland.
+
+```sh
+chmod +x Stagebrook-1.0.0-66-x86_64.AppImage
+./Stagebrook-1.0.0-66-x86_64.AppImage
+```
+
+Running it directly requires FUSE and libfuse2. Without FUSE, run `./Stagebrook-1.0.0-66-x86_64.AppImage --appimage-extract-and-run`. Both Linux packages and checksums are on the [Linux GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-66).
+
+**What's new in Linux 1.0.0-66:** Sleep timer with Off, End of episode, and 15, 30, 45, 60, or 90 minutes. Audio fades out over 30 seconds before playback pauses. Open it with the Sleep button in the player or Sleep timer in the main menu. A new AppImage brings Stagebrook to other Linux distributions, and the sleep timer no longer incorrectly reports that it is not available while casting.
+
+**Previously in Linux 1.0.0-64:** Dialogue boost with Off, Night (evens out loud and quiet) and Dialogue (brings speech forward, including the center channel on 5.1 sound), remembered for each show and movie. Available in the mpv player. About now credits Devil Dog AppWorks LLC.
 
 ## Features
 
@@ -63,3 +77,5 @@ Screenshots use Creative Commons Blender Open Movies: Charge, Sintel, and Tears 
 ## Website
 
 The project site is served from this repository with GitHub Pages: [devildog-8466.github.io/stagebrook](https://devildog-8466.github.io/stagebrook/).
+
+© 2026 Devil Dog AppWorks LLC
