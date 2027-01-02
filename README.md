@@ -9,23 +9,23 @@
 Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint, or run the AppImage on other distributions.
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
-- Android APK `1.7.5`: [Stagebrook-1.7.5.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.5/Stagebrook-1.7.5.apk)
-- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5)
+- Android APK `1.7.6`: [Stagebrook-1.7.6.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.6/Stagebrook-1.7.6.apk)
+- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.6](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.6)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
 - Linux package `1.0.0-68`: [downloads/stagebrook_1.0.0-68_all.deb](downloads/stagebrook_1.0.0-68_all.deb) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-68)
 - Other Linux distros (AppImage) `1.0.0-68`: [Stagebrook-1.0.0-68-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-68/Stagebrook-1.0.0-68-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-68)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.7.5** · **Linux `.deb` 1.0.0-68** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.7.6** · **Linux `.deb` 1.0.0-68** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
-Download [`Stagebrook-1.7.5.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.5/Stagebrook-1.7.5.apk) (3.0 MB, 3,180,578 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.5` (`versionCode 16`). SHA-256: `a69e8b07c9870dd1267862fb33dfc92a161844bc79cc7f6af943271378dcefd8`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5) for install notes. Google Play coming soon.
+Download [`Stagebrook-1.7.6.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.6/Stagebrook-1.7.6.apk) (3.1 MB, 3,289,330 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.6` (`versionCode 17`). SHA-256: `0bf67d613112f6829c1d16157a3f66c72ccaf1ac7f164f196fcdb3cf2c5d8d08`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.6) for install notes. Google Play coming soon.
 
-Alternate download: [Stagebrook-1.7.5.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.5.apk).
+Alternate download: [Stagebrook-1.7.6.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.6.apk).
 
-**What's new in Android 1.7.5:** New Admin section for administrators, with Sessions, Libraries and Tasks tabs. Sessions shows live viewers with Direct Play or Transcode details, Pause, Stop and Message controls, and free disk space. Libraries can scan all libraries or one library. Tasks lets you run and stop scheduled tasks, with Intro Skipper and trickplay highlighted and a link to the Intro Skipper settings. Quick Connect approval is available to any user. Administrators get Refresh metadata, Identify, Change poster and Delete in the Details ⋯ menu. Delete only appears when the account is allowed to delete.
+**What's new in Android 1.7.6:** Smart resume rewinds based on how long you have been away and shows a recap for TV episodes. Bookmarks sync through your Jellyfin account between Android and Linux. Wake-on-LAN can wake your server, and watch stats show your viewing history, with exact times when the optional Playback Reporting plugin is installed. Watch party uses Jellyfin SyncPlay with chat and reactions; the optional Stagebrook Watch Party server plugin enables chat for non-admin users.
 
 ## Linux
 

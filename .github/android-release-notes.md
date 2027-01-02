@@ -1,17 +1,16 @@
-Stagebrook 1.7.5 (`org.poppy.stagebrook`, versionCode 16) for Android 8.0+.
+Stagebrook 1.7.6 (`org.poppy.stagebrook`, versionCode 17) for Android 8.0+.
 
 ### What's new
-- **Admin section:** Administrators now have an Admin section in the main menu with three tabs.
-- **Sessions:** See live viewers with Direct Play or Transcode details, pause or stop a session or send it a message, and check free disk space.
-- **Libraries:** Scan all libraries or a single library.
-- **Tasks:** Run and stop scheduled tasks. Intro Skipper and trickplay are highlighted, and there is a link to the Intro Skipper settings.
-- **Quick Connect:** Any user can approve a Quick Connect code to sign in another device.
-- **Details menu:** Administrators get Refresh metadata, Identify, Change poster and Delete in the Details ⋯ menu. Delete only appears when the account is allowed to delete.
+- **Smart resume:** When you resume a video, Stagebrook rewinds a little further the longer you have been away: no rewind under an hour, 5 seconds up to a day, 15 seconds up to a week, and 30 seconds after that. Returning to a TV episode after 14 days or more shows a dismissible "Previously on…" recap. Find the setting under Settings, then Smart resume.
+- **Synced bookmarks:** Bookmark moments in the player, view them on each Details page, or open All bookmarks from the main menu. Bookmarks sync through your Jellyfin account and are shared with Stagebrook for Linux.
+- **Wake-on-LAN:** If your server is asleep, Stagebrook can send a Wake-on-LAN signal and reconnect. The server's network address can be filled in automatically from the address shared by Stagebrook for Linux, and Settings has a manual Send wake packet button. Wake-on-LAN must be enabled on the server.
+- **Watch stats:** See your week, month, watch streak and top titles. Administrators also get a household breakdown. With the optional Jellyfin Playback Reporting plugin, stats use exact watch times; otherwise, Stagebrook shows estimates.
+- **Watch party:** Create or join a Jellyfin SyncPlay group to watch together with synchronized play, pause and seek. Send chat messages and emoji reactions to other Stagebrook users on Android and Linux. The optional Stagebrook Watch Party server plugin enables chat for non-admin users. Without it, the app falls back to the previous chat method.
 
 ### Install
-Download `Stagebrook-1.7.5.apk` below (3.0 MB, 3,180,578 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
+Download `Stagebrook-1.7.6.apk` below (3.1 MB, 3,289,330 bytes) and open it on your Android device (or track this repository in Obtainium for automatic updates).
 
 ### Checksum (SHA-256)
-`a69e8b07c9870dd1267862fb33dfc92a161844bc79cc7f6af943271378dcefd8`
+`0bf67d613112f6829c1d16157a3f66c72ccaf1ac7f164f196fcdb3cf2c5d8d08`
 
 See the [Stagebrook site](https://devildog-8466.github.io/stagebrook/) for screenshots and features.
