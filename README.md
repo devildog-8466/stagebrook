@@ -12,12 +12,12 @@ Stagebrook is a player for a Jellyfin media server that you (or someone you know
 - Android APK `1.7.6`: [Stagebrook-1.7.6.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.6/Stagebrook-1.7.6.apk)
 - Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.6](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.6)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
-- Linux package `1.0.0-68`: [downloads/stagebrook_1.0.0-68_all.deb](downloads/stagebrook_1.0.0-68_all.deb) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-68)
-- Other Linux distros (AppImage) `1.0.0-68`: [Stagebrook-1.0.0-68-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-68/Stagebrook-1.0.0-68-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-68)
+- Linux package `1.0.0-71`: [downloads/stagebrook_1.0.0-71_all.deb](downloads/stagebrook_1.0.0-71_all.deb) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-71)
+- Other Linux distros (AppImage) `1.0.0-71`: [Stagebrook-1.0.0-71-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-71/Stagebrook-1.0.0-71-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-71)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.7.6** · **Linux `.deb` 1.0.0-68** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.7.6** · **Linux `.deb` 1.0.0-71** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
@@ -29,20 +29,22 @@ Alternate download: [Stagebrook-1.7.6.apk mirror](https://devildog-8466.github.i
 
 ## Linux
 
-Download [`stagebrook_1.0.0-68_all.deb`](downloads/stagebrook_1.0.0-68_all.deb) (~346 KB, 354,722 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-68_all.deb`. SHA-256: `73b135a5ba4dc6b477ade830479a8eee66f75665ecf348aa7d6e04348890ead9`. See [linux.html](linux.html) for checksums, requirements, and features.
+Download [`stagebrook_1.0.0-71_all.deb`](downloads/stagebrook_1.0.0-71_all.deb) (~361 KB, 370,110 bytes) and install it with `sudo apt install ./stagebrook_1.0.0-71_all.deb`. SHA-256: `711a3beb36176ba7a934da2e178718aa0983e774cfe74d7606621c423835a28a`. See [linux.html](linux.html) for checksums, requirements, and features.
 
 ### Other Linux distros (AppImage)
 
-Download [`Stagebrook-1.0.0-68-x86_64.AppImage`](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-68/Stagebrook-1.0.0-68-x86_64.AppImage) (~98 MB, 102,447,608 bytes). SHA-256: `0b4b318d60a7ff0a438a700946fcf4d3ff146fa985793e417516d7a82bfb9d9f`. Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed. On Wayland, it runs through XWayland.
+Download [`Stagebrook-1.0.0-71-x86_64.AppImage`](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-71/Stagebrook-1.0.0-71-x86_64.AppImage) (~98 MB, 102,463,992 bytes). SHA-256: `9d03b73d1c19432a50b0b003d420ba127546228df1bfdbbc03226c68f883ef09`. Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed. On Wayland, it runs through XWayland.
 
 ```sh
-chmod +x Stagebrook-1.0.0-68-x86_64.AppImage
-./Stagebrook-1.0.0-68-x86_64.AppImage
+chmod +x Stagebrook-1.0.0-71-x86_64.AppImage
+./Stagebrook-1.0.0-71-x86_64.AppImage
 ```
 
-Running it directly requires FUSE and libfuse2. Without FUSE, run `./Stagebrook-1.0.0-68-x86_64.AppImage --appimage-extract-and-run`. The AppImage, the `.deb`, and their checksums are on the [1.0.0-68 Linux GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-68).
+Running it directly requires FUSE and libfuse2. Without FUSE, run `./Stagebrook-1.0.0-71-x86_64.AppImage --appimage-extract-and-run`. The AppImage, the `.deb`, and their checksums are on the [1.0.0-71 Linux GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-71).
 
-**What's new in Linux 1.0.0-68:** Admin > Dashboard now has a live sessions panel that refreshes automatically. It shows Direct Play and Transcode details, lets administrators pause or stop playback or send a message, and shows server storage. Use the right-click menu or the Details ⋯ menu to refresh metadata, identify an item, or change its poster or backdrop. Approve Quick Connect sign-ins from the main menu. Open Intro Skipper Settings… from Admin > Plugins. Delete is now hidden unless the user is allowed to delete.
+**What's new in Linux 1.0.0-71:** Smart resume rewinds a little further the longer you have been away, and returning to a TV episode after 14 days or more shows a &quot;Previously on…&quot; recap. Bookmarks sync through your Jellyfin account between your phone and PC. If your server is asleep, Wake server sends a Wake-on-LAN signal and reconnects. Household stats shows this week, the last 30 days, watch streaks, top titles and a per-user breakdown, with exact watch times when the optional Jellyfin Playback Reporting plugin is installed. Watch party lets you watch together with chat and emoji reactions; the optional Stagebrook Watch Party server plugin enables chat for non-admin users.
+
+**Previously in Linux 1.0.0-68:** Admin > Dashboard now has a live sessions panel that refreshes automatically. It shows Direct Play and Transcode details, lets administrators pause or stop playback or send a message, and shows server storage. Use the right-click menu or the Details ⋯ menu to refresh metadata, identify an item, or change its poster or backdrop. Approve Quick Connect sign-ins from the main menu. Open Intro Skipper Settings… from Admin > Plugins. Delete is now hidden unless the user is allowed to delete.
 
 **Previously in Linux 1.0.0-67:** Favorite and watched/unwatched toggles now confirm that the server saved the change, try an alternate method if needed, and show an error if the change could not be saved. Internal changes also make the app more portable across Linux distributions. The 1.0.0-67 AppImage is now available for other 64-bit Linux distributions.
 
