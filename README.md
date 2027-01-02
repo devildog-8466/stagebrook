@@ -9,23 +9,23 @@
 Stagebrook is a player for a Jellyfin media server that you (or someone you know) run. On Android, sign in, browse your movies, shows, and home videos, then stream, download, or send playback to a TV. On Linux, install the Debian package for Debian, Ubuntu, and Linux Mint, or run the AppImage on other distributions.
 
 - Live site: [https://devildog-8466.github.io/stagebrook/](https://devildog-8466.github.io/stagebrook/)
-- Android APK `1.7.4`: [Stagebrook-1.7.4.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.4/Stagebrook-1.7.4.apk)
-- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.4](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.4)
+- Android APK `1.7.5`: [Stagebrook-1.7.5.apk](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.5/Stagebrook-1.7.5.apk)
+- Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
 - Linux package `1.0.0-67`: [downloads/stagebrook_1.0.0-67_all.deb](downloads/stagebrook_1.0.0-67_all.deb) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67)
 - Other Linux distros (AppImage) `1.0.0-67`: [Stagebrook-1.0.0-67-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-67/Stagebrook-1.0.0-67-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
-**Android 8.0+ · APK 1.7.4** · **Linux `.deb` 1.0.0-67** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
+**Android 8.0+ · APK 1.7.5** · **Linux `.deb` 1.0.0-67** · **No ads · No tracking** · **Self-hosted Jellyfin** · Google Play coming soon
 
 ## Android
 
-Download [`Stagebrook-1.7.4.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.4/Stagebrook-1.7.4.apk) (2.9 MB, 3,063,562 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.4` (`versionCode 15`). SHA-256: `725b97f7e7e454a6cd9a9a05cb9cf7786ef95db8a5e1ea39582e0e20044e4a98`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.4) for install notes. Google Play coming soon.
+Download [`Stagebrook-1.7.5.apk`](https://github.com/devildog-8466/stagebrook/releases/download/android-v1.7.5/Stagebrook-1.7.5.apk) (3.0 MB, 3,180,578 bytes) for Android 8.0+. Package `org.poppy.stagebrook`, version `1.7.5` (`versionCode 16`). SHA-256: `a69e8b07c9870dd1267862fb33dfc92a161844bc79cc7f6af943271378dcefd8`. See the [GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.5) for install notes. Google Play coming soon.
 
-Alternate download: [Stagebrook-1.7.4.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.4.apk).
+Alternate download: [Stagebrook-1.7.5.apk mirror](https://devildog-8466.github.io/stagebrook/downloads/Stagebrook-1.7.5.apk).
 
-**What's new in Android 1.7.4:** Sleep timer with Off, End of episode, and 15, 30, 45, 60, or 90 minutes. Audio fades out over 30 seconds, then playback pauses and the volume is restored. Open it with the Sleep button in the player or on the music bar. Favorite and watched/unwatched toggles now confirm that the server saved the change, try an alternate method if needed, and show an error if the change could not be saved.
+**What's new in Android 1.7.5:** New Admin section for administrators, with Sessions, Libraries and Tasks tabs. Sessions shows live viewers with Direct Play or Transcode details, Pause, Stop and Message controls, and free disk space. Libraries can scan all libraries or one library. Tasks lets you run and stop scheduled tasks, with Intro Skipper and trickplay highlighted and a link to the Intro Skipper settings. Quick Connect approval is available to any user. Administrators get Refresh metadata, Identify, Change poster and Delete in the Details ⋯ menu. Delete only appears when the account is allowed to delete.
 
 ## Linux
 
