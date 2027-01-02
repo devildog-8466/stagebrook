@@ -13,7 +13,7 @@ Stagebrook is a player for a Jellyfin media server that you (or someone you know
 - Android release: [https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.4](https://github.com/devildog-8466/stagebrook/releases/tag/android-v1.7.4)
 - Linux / `.deb`: [https://devildog-8466.github.io/stagebrook/linux.html](https://devildog-8466.github.io/stagebrook/linux.html)
 - Linux package `1.0.0-67`: [downloads/stagebrook_1.0.0-67_all.deb](downloads/stagebrook_1.0.0-67_all.deb) · [Linux release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67)
-- Other Linux distros (AppImage) `1.0.0-66`: [Stagebrook-1.0.0-66-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-66/Stagebrook-1.0.0-66-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-66)
+- Other Linux distros (AppImage) `1.0.0-67`: [Stagebrook-1.0.0-67-x86_64.AppImage](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-67/Stagebrook-1.0.0-67-x86_64.AppImage) · [AppImage release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67)
 - Privacy policy: [https://devildog-8466.github.io/stagebrook/privacy-policy.html](https://devildog-8466.github.io/stagebrook/privacy-policy.html)
 - Contact: [stagebrook-dev@proton.me](mailto:stagebrook-dev@proton.me)
 
@@ -33,16 +33,16 @@ Download [`stagebrook_1.0.0-67_all.deb`](downloads/stagebrook_1.0.0-67_all.deb) 
 
 ### Other Linux distros (AppImage)
 
-Download [`Stagebrook-1.0.0-66-x86_64.AppImage`](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-66/Stagebrook-1.0.0-66-x86_64.AppImage) (~98 MB, 102,435,320 bytes). SHA-256: `1538737b12926695fdbc780b0ac98a5ee0302feb22ff6e9219b3394dd33f5343`. The AppImage is still version 1.0.0-66. Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed. On Wayland, it runs through XWayland.
+Download [`Stagebrook-1.0.0-67-x86_64.AppImage`](https://github.com/devildog-8466/stagebrook/releases/download/linux-v1.0.0-67/Stagebrook-1.0.0-67-x86_64.AppImage) (~98 MB, 102,435,320 bytes). SHA-256: `85257e558a88ddae964af6a80fdda85a55162257d37ccc03e2d764d4c2b122d0`. Runs on most 64-bit (x86_64) Linux distributions with glibc 2.35 or newer. Tested on Ubuntu 22.04, Ubuntu 26.04, Arch, Fedora 45, and openSUSE Tumbleweed. It includes mpv, so no separate video player is needed. On Wayland, it runs through XWayland.
 
 ```sh
-chmod +x Stagebrook-1.0.0-66-x86_64.AppImage
-./Stagebrook-1.0.0-66-x86_64.AppImage
+chmod +x Stagebrook-1.0.0-67-x86_64.AppImage
+./Stagebrook-1.0.0-67-x86_64.AppImage
 ```
 
-Running it directly requires FUSE and libfuse2. Without FUSE, run `./Stagebrook-1.0.0-66-x86_64.AppImage --appimage-extract-and-run`. The AppImage and its checksum are on the [1.0.0-66 GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-66). The current `.deb` and its checksum are on the [1.0.0-67 Linux GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67).
+Running it directly requires FUSE and libfuse2. Without FUSE, run `./Stagebrook-1.0.0-67-x86_64.AppImage --appimage-extract-and-run`. The AppImage, the `.deb`, and their checksums are on the [1.0.0-67 Linux GitHub Release](https://github.com/devildog-8466/stagebrook/releases/tag/linux-v1.0.0-67).
 
-**What's new in Linux 1.0.0-67:** Favorite and watched/unwatched toggles now confirm that the server saved the change, try an alternate method if needed, and show an error if the change could not be saved. Internal changes also make the app more portable across Linux distributions.
+**What's new in Linux 1.0.0-67:** Favorite and watched/unwatched toggles now confirm that the server saved the change, try an alternate method if needed, and show an error if the change could not be saved. Internal changes also make the app more portable across Linux distributions. The 1.0.0-67 AppImage is now available for other 64-bit Linux distributions.
 
 **Previously in Linux 1.0.0-66:** Sleep timer with Off, End of episode, and 15, 30, 45, 60, or 90 minutes. Audio fades out over 30 seconds before playback pauses. Open it with the Sleep button in the player or Sleep timer in the main menu. A new AppImage brings Stagebrook to other Linux distributions, and the sleep timer no longer incorrectly reports that it is not available while casting.
 
