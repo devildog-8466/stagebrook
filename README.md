@@ -68,11 +68,11 @@ Screenshots use Creative Commons Blender Open Movies: Charge, Sintel, and Tears 
   <img src="assets/04-player.png" alt="Player" width="540">
 </p>
 
-Linux screenshots show Stagebrook 1.0.0-66.
+Linux screenshots show Stagebrook 1.0.0-66 connected to the public Jellyfin demo server.
 
 <p>
-  <img src="assets/linux-home-web.webp" alt="Stagebrook 1.0.0-66 Home on Linux" width="400">
-  <img src="assets/linux-player-web.webp" alt="Stagebrook 1.0.0-66 player on Linux with Sleep and Dlg buttons" width="400">
+  <img src="assets/linux-home-web.webp" alt="Stagebrook 1.0.0-66 Home on Linux, connected to the Jellyfin demo server, showing Continue Watching and Favorites rows with Pioneer One, King Lear, Sahara, and other titles." width="400">
+  <img src="assets/linux-player-web.webp" alt="Stagebrook 1.0.0-66 mpv player on Linux, connected to the Jellyfin demo server, playing the Blender film Caminandes: Gran Dillama, with playback controls and the Sleep and Dlg buttons visible." width="400">
 </p>
 
 ## Good to know
