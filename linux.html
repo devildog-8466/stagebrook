@@ -485,43 +485,61 @@
 
     <section class="wrap" id="screenshots">
       <h2>See it on Linux</h2>
-      <p class="section-lead">Home, Movies, title details, and Favorites. These screenshots show Stagebrook 1.0.0-64 on Linux connected to a Jellyfin demo server. Click any screenshot to zoom.</p>
+      <p class="section-lead">Home, Movies, title details, Favorites, the player, and the sleep timer. These screenshots show Stagebrook 1.0.0-66 on Linux connected to a Jellyfin server. Click any screenshot to zoom.</p>
       <div class="gallery">
         <figure class="shot">
           <button class="frame" type="button" data-index="0" aria-label="Zoom Home screenshot">
             <picture>
-              <source srcset="assets/linux-home-web.webp" type="image/webp">
-              <img src="assets/linux-home.png" width="1440" height="826" alt="Stagebrook Home on Linux with sidebar links for Home, Continue Watching, Favorites, Movies, Music, Playlists, and Shows, plus Continue Watching and Favorites rows.">
+              <source srcset="assets/linux-home-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-home.png?v=1.0.0-66" width="1440" height="826" alt="Stagebrook 1.0.0-66 Home on Linux with a sidebar of libraries, plus Continue Watching and Favorites rows showing Cheers, Futurama, Seinfeld, and other shows.">
             </picture>
           </button>
-          <figcaption><strong>Home</strong>Sidebar, Continue Watching, and Favorites.</figcaption>
+          <figcaption><strong>Home</strong>Sidebar, Continue Watching, and Favorites. Stagebrook 1.0.0-66.</figcaption>
         </figure>
         <figure class="shot">
           <button class="frame" type="button" data-index="1" aria-label="Zoom Movies screenshot">
             <picture>
-              <source srcset="assets/linux-library-web.webp" type="image/webp">
-              <img src="assets/linux-library.png" width="1440" height="940" alt="Movies library list with Unwatched, Filter, Sort, Play all, and Shuffle in the toolbar.">
+              <source srcset="assets/linux-library-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-library.png?v=1.0.0-66" width="1440" height="940" alt="Stagebrook 1.0.0-66 movie library list with Unwatched, Filter, Sort, Play all, and Shuffle in the toolbar.">
             </picture>
           </button>
-          <figcaption><strong>Movies</strong>Unwatched, Filter, Sort, Play all, and Shuffle.</figcaption>
+          <figcaption><strong>Movies</strong>Unwatched, Filter, Sort, Play all, and Shuffle. Stagebrook 1.0.0-66.</figcaption>
         </figure>
         <figure class="shot">
           <button class="frame" type="button" data-index="2" aria-label="Zoom title details screenshot">
             <picture>
-              <source srcset="assets/linux-detail-web.webp" type="image/webp">
-              <img src="assets/linux-detail.png" width="1000" height="980" alt="Dracula (1931) title details with poster and backdrop header, Favorite, Play on, Trailer, clickable cast pills, More like this, and Version selector.">
+              <source srcset="assets/linux-detail-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-detail.png?v=1.0.0-66" width="1000" height="980" alt="Toy Story (1995) title details in Stagebrook 1.0.0-66 with poster and backdrop header, Favorite, Play on, Trailer, clickable cast pills, More like this, and a captions selector.">
             </picture>
           </button>
-          <figcaption><strong>Title details</strong>Favorite, Play on…, Trailer, cast, More like this, and Version.</figcaption>
+          <figcaption><strong>Title details</strong>Favorite, Play on…, Trailer, cast, More like this, and captions. Stagebrook 1.0.0-66.</figcaption>
         </figure>
         <figure class="shot">
           <button class="frame" type="button" data-index="3" aria-label="Zoom Favorites screenshot">
             <picture>
-              <source srcset="assets/linux-favorites-web.webp" type="image/webp">
-              <img src="assets/linux-favorites.png" width="1440" height="900" alt="Favorites sidebar view with a poster grid and Sort, Play all, and Shuffle controls.">
+              <source srcset="assets/linux-favorites-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-favorites.png?v=1.0.0-66" width="1440" height="900" alt="Stagebrook 1.0.0-66 Favorites sidebar view with a poster grid and Sort, Play all, and Shuffle controls.">
             </picture>
           </button>
-          <figcaption><strong>Favorites</strong>Poster grid with Sort, Play all, and Shuffle.</figcaption>
+          <figcaption><strong>Favorites</strong>Poster grid with Sort, Play all, and Shuffle. Stagebrook 1.0.0-66.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="4" aria-label="Zoom player screenshot">
+            <picture>
+              <source srcset="assets/linux-player-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-player.png?v=1.0.0-66" width="1440" height="900" alt="Stagebrook 1.0.0-66 mpv player showing Woody, Buzz Lightyear, and Rex in Toy Story, with playback controls and the Sleep and Dlg buttons visible.">
+            </picture>
+          </button>
+          <figcaption><strong>Player</strong>mpv playback controls with Sleep and Dlg (dialogue boost) buttons. Stagebrook 1.0.0-66.</figcaption>
+        </figure>
+        <figure class="shot">
+          <button class="frame" type="button" data-index="5" aria-label="Zoom sleep timer screenshot">
+            <picture>
+              <source srcset="assets/linux-sleep-web.webp?v=1.0.0-66" type="image/webp">
+              <img src="assets/linux-sleep.png?v=1.0.0-66" width="1440" height="900" alt="Stagebrook 1.0.0-66 main menu with the Sleep timer submenu open, showing Off, End of this episode, and 15, 30, 45, 60, or 90 minutes, with 30 minutes selected.">
+            </picture>
+          </button>
+          <figcaption><strong>Sleep timer</strong>Pause automatically at the end or after 15 to 90 minutes. Stagebrook 1.0.0-66.</figcaption>
         </figure>
       </div>
     </section>
@@ -705,28 +723,40 @@
     (function () {
       var shots = [
         {
-          webp: "assets/linux-home.webp",
-          png: "assets/linux-home.png",
-          alt: "Stagebrook Home on Linux with sidebar, Continue Watching, and Favorites.",
+          webp: "assets/linux-home.webp?v=1.0.0-66",
+          png: "assets/linux-home.png?v=1.0.0-66",
+          alt: "Stagebrook 1.0.0-66 Home on Linux with a sidebar of libraries, plus Continue Watching and Favorites rows showing Cheers, Futurama, Seinfeld, and other shows.",
           caption: "Home — sidebar, Continue Watching, and Favorites"
         },
         {
-          webp: "assets/linux-library.webp",
-          png: "assets/linux-library.png",
-          alt: "Movies library list with Unwatched, Filter, Sort, Play all, and Shuffle.",
+          webp: "assets/linux-library.webp?v=1.0.0-66",
+          png: "assets/linux-library.png?v=1.0.0-66",
+          alt: "Stagebrook 1.0.0-66 movie library list with Unwatched, Filter, Sort, Play all, and Shuffle in the toolbar.",
           caption: "Movies — Unwatched, Filter, Sort, Play all, and Shuffle"
         },
         {
-          webp: "assets/linux-detail.webp",
-          png: "assets/linux-detail.png",
-          alt: "Dracula (1931) title details with Favorite, Play on, Trailer, cast, More like this, and Version.",
-          caption: "Title details — Favorite, Play on…, Trailer, cast, and Version"
+          webp: "assets/linux-detail.webp?v=1.0.0-66",
+          png: "assets/linux-detail.png?v=1.0.0-66",
+          alt: "Toy Story (1995) title details in Stagebrook 1.0.0-66 with poster and backdrop header, Favorite, Play on, Trailer, clickable cast pills, More like this, and a captions selector.",
+          caption: "Title details — Favorite, Play on…, Trailer, cast, and captions"
         },
         {
-          webp: "assets/linux-favorites.webp",
-          png: "assets/linux-favorites.png",
-          alt: "Favorites sidebar view with poster grid, Sort, Play all, and Shuffle.",
+          webp: "assets/linux-favorites.webp?v=1.0.0-66",
+          png: "assets/linux-favorites.png?v=1.0.0-66",
+          alt: "Stagebrook 1.0.0-66 Favorites sidebar view with a poster grid and Sort, Play all, and Shuffle controls.",
           caption: "Favorites — poster grid with Sort, Play all, and Shuffle"
+        },
+        {
+          webp: "assets/linux-player.webp?v=1.0.0-66",
+          png: "assets/linux-player.png?v=1.0.0-66",
+          alt: "Stagebrook 1.0.0-66 mpv player showing Woody, Buzz Lightyear, and Rex in Toy Story, with playback controls and the Sleep and Dlg buttons visible.",
+          caption: "Player — mpv controls with Sleep and Dlg buttons"
+        },
+        {
+          webp: "assets/linux-sleep.webp?v=1.0.0-66",
+          png: "assets/linux-sleep.png?v=1.0.0-66",
+          alt: "Stagebrook 1.0.0-66 main menu with the Sleep timer submenu open, showing Off, End of this episode, and 15, 30, 45, 60, or 90 minutes, with 30 minutes selected.",
+          caption: "Sleep timer — Off, End of this episode, or 15 to 90 minutes"
         }
       ];
       var dialog = document.getElementById("lightbox");

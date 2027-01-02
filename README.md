@@ -68,6 +68,13 @@ Screenshots use Creative Commons Blender Open Movies: Charge, Sintel, and Tears 
   <img src="assets/04-player.png" alt="Player" width="540">
 </p>
 
+Linux screenshots show Stagebrook 1.0.0-66.
+
+<p>
+  <img src="assets/linux-home-web.webp" alt="Stagebrook 1.0.0-66 Home on Linux" width="400">
+  <img src="assets/linux-player-web.webp" alt="Stagebrook 1.0.0-66 player on Linux with Sleep and Dlg buttons" width="400">
+</p>
+
 ## Good to know
 
 - Stagebrook plays only media from **your own Jellyfin server**. It does not provide any media.
